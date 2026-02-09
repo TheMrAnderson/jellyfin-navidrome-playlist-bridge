@@ -1,0 +1,49 @@
+# Jellyfin connection details
+jellyfin:
+  url: http://jellyfin:8096
+  apiKey: ${JELLYFIN_API_KEY}
+  userId: ${JELLYFIN_USER_ID}
+
+# Playlist selection rules
+playlists:
+  # Modes:
+  # - all        : process every Jellyfin playlist
+  # - allowlist  : only process playlists listed in `include`
+  # - denylist   : process everything except `exclude`
+  mode: allowlist
+
+  include:
+    - "Awesome Songs"
+    - "Truck Mix"
+
+  exclude:
+    - "Sleep"
+    - "Audiobooks"
+
+# Filesystem layout
+paths:
+  # Root path as Jellyfin sees it
+  musicRoot: /media/Music
+
+  # Where Navidrome-readable playlist files live
+  playlistRoot: /media/Music/Playlists/Navidrome
+
+# Sync behavior
+sync:
+  # append-only ensures files grow monotonically
+  strategy: append-only
+
+  # m3u or m3u8 (future)
+  writeFormat: m3u
+
+  # Normalize paths before comparison
+  normalizePaths: true
+
+  # Only write files if new entries are found
+  writeOnlyOnChange: true
+
+# Execution
+schedule:
+  # Intended to be run via cron or external scheduler
+  # Example: hourly, nightly, manual
+  expectedFrequency: hourly
